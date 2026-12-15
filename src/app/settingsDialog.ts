@@ -56,6 +56,9 @@ function sync() {
 
 export function initSettings() {
   $("#aiModel").textContent = AI_MODEL;
+  // 버전 0.N.0 = N단계까지 들어간 앱
+  const v = typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : "";
+  $("#appVersion").textContent = v ? `버전 ${v} · ${v.split(".")[1]}단계까지` : "";
   $("#settingsBtn").dataset.cmd = "app.settings";
   const grid = $<HTMLSelectElement>("#setGrid");
   const units = $<HTMLSelectElement>("#setUnits");

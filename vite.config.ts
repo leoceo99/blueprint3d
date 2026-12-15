@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 
 /**
@@ -69,8 +70,12 @@ self.addEventListener("fetch", (e) => {
 `;
 }
 
+// 앱 버전 (package.json) — 설정 화면에 “버전 0.14.0 · 14단계”로 보여 줌. 단계 N이 끝나면 0.N.0
+const APP_VERSION: string = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version;
+
 export default defineConfig({
   base: "./",
+  define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
   worker: { format: "es" },
   build: { target: "es2022", chunkSizeWarningLimit: 2000 },
   optimizeDeps: { exclude: ["replicad-opencascadejs"] },

@@ -60,11 +60,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: ${{ matrix.args }}
-          # 태그로 돌릴 때만 GitHub Releases에 초안으로 올림
+          # 태그(단계 끝 v0.N.0)로 돌릴 때 GitHub Releases에 바로 올림 — 사용자가 Releases에서 받음
           tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
           releaseName: "도면3D ${{ github.ref_name }}"
           releaseBody: "설치 파일: 윈도우(.msi·.exe), 맥(.dmg), 리눅스(.deb·.AppImage). 서명 전이라 처음 열 때 경고가 나올 수 있어요 — README ‘설치형 앱’ 참고."
-          releaseDraft: true
+          releaseDraft: false
 
       - name: 설치 파일 올리기 (이 실행의 Artifacts에서 내려받기)
         uses: actions/upload-artifact@v4
