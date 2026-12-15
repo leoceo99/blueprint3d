@@ -589,9 +589,11 @@ AI(클라우드 대형 모델)는 정확하지만 비용·인터넷·개인정�
 
 ### 단계 끝 절차 — 사용자가 바로 들어가서 써 볼 수 있게 (2026-12-15 사용자 요청)
 
-1. 단위 시험·브라우저 시험 모두 통과 → 버전을 **0.N.0**으로(package.json·tauri.conf.json·Cargo.toml) → `main`에 올림
+1. 단위 시험·브라우저 시험 모두 통과 → 버전을 **0.N.0**으로(package.json·package-lock.json·tauri.conf.json·Cargo.toml) → `main`에 올림
 2. **웹판**: `main`에 올리면 GitHub Actions가 시험 후 자동 배포 → **https://leoceo99.github.io/blueprint3d/** (5분쯤). 배포 성공을 확인한다
-3. **설치형 앱**: 태그 **v0.N.0**을 올림 → 윈도우·맥·리눅스 설치 파일(20분쯤) → **https://github.com/leoceo99/blueprint3d/releases** 에 그 버전으로 올라감
+3. **설치형 앱**: 이 작업 환경(클라우드 세션)은 버전 태그 올리기·빌드 시작이 막혀 있어서(보안 정책), **사용자가 GitHub에서 한 번 누른다** —
+   Releases ▸ Draft a new release ▸ 태그 **v0.N.0** 새로 만들기 ▸ Publish → 설치 파일 빌드(20분쯤)가 그 Release에 윈도우·맥·리눅스 파일을 붙임.
+   또는 Actions ▸ “설치형 앱 만들기” ▸ Run workflow → 그 실행의 Artifacts. 설치형 앱(사용자 컴퓨터)에서 작업할 때는 제가 태그를 올릴 수 있음
 4. 보고에 **두 주소 + “들어가서 해 볼 것”** 목록을 적는다 (각 단계 상세 계획의 “해 볼 것”)
 5. 단계 중간에도 `main`에 올릴 때마다 웹판은 새로 배포된다(시험을 통과한 것만). 설치 파일은 단계 끝에만
 
